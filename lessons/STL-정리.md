@@ -164,6 +164,16 @@ for (int& x : v) {         // & 를 붙이면 v의 칸을 직접 바꿀 수 있�
 - `&`가 없으면 **복사본**을 바꾸는 것이라 v는 그대로다.
 - string에도 똑같이 쓸 수 있다. `for (char c : s)`
 
+### struct가 든 vector를 돌 때: `auto&` (5-03)
+```cpp
+for (auto& st : v) {                          // auto = 자료형(Student)을 알아서 정해 줌
+    cout << st.name << " " << st.score << "\n";
+}
+```
+- `auto`는 "자료형은 컴파일러가 알아서 정해" 라는 뜻이다. `Student& st`라고 써도 똑같다.
+- struct처럼 큰 값은 `&`를 붙이면 **복사를 안 해서 더 빠르다.**
+- 거꾸로 돌고 싶으면 먼저 `reverse(v.begin(), v.end());` (`<algorithm>` 필요)
+
 ### 2차원 vector (표 모양) 미리보기
 ```cpp
 vector<vector<int>> g(R, vector<int>(C, 0));   // R행 C열, 모두 0
@@ -335,4 +345,4 @@ tolower(c);   // 소문자로
 
 ## 앞으로 추가할 것
 - 4단계 남은 문제(공백 처리)를 풀고 나면 거기에 맞는 STL
-- 5단계 struct, 6단계 sort를 하면서 배우는 것들
+- 5단계 struct(남은 문제), 6단계 sort를 하면서 배우는 것들

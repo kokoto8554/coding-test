@@ -1,0 +1,15 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    // 여기에 코드
+    string s;
+    cin >> s;
+
+    sort(s.begin(), s.end());
+    cout << s; 
+    return 0;
+}

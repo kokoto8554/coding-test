@@ -272,6 +272,29 @@ sort(s.begin(), s.end());                      // 문자열 글자도 정렬 가
 ```
 - 직접 정렬을 짜는 일은 코테에서 거의 없다. 대부분 `sort`를 쓴다.
 
+### 같으면 원래 순서 유지: `stable_sort` (7-02)
+```cpp
+#include <algorithm>
+stable_sort(v.begin(), v.end(), [](const Member& a, const Member& b) {
+    return a.age < b.age;          // 나이만 비교하면 끝
+});
+```
+- `sort`는 비교 결과가 같은 것끼리 **순서가 뒤섞일 수 있다**.
+- `stable_sort`는 같은 것끼리 **입력 순서를 그대로 지켜 준다**. 그래서 idx 칸이 필요 없다.
+- 사용법은 `sort`와 똑같고 이름만 다르다.
+- idx 칸 방법도 꼭 알아 둘 것: "입력 순서대로 다시 출력"(7-05 등수 매기기 같은 문제)에서는 idx가 꼭 필요하다.
+
+### 중복 지우기: `unique` + `erase` (7-04)
+```cpp
+#include <algorithm>
+sort(v.begin(), v.end());                       // 1) 먼저 정렬해서 같은 것끼리 붙여 놓고
+v.erase(unique(v.begin(), v.end()), v.end());   // 2) 붙어 있는 중복을 지운다
+// {3, 1, 3, 2, 1} → 정렬 {1, 1, 2, 3, 3} → {1, 2, 3}
+```
+- `unique`는 **바로 옆에 붙어 있는** 중복만 찾는다. 그래서 반드시 **정렬 먼저**.
+- `unique`만 쓰면 크기가 안 줄어든다. 뒤에 남은 쓰레기 칸을 `erase`로 잘라 내야 진짜로 지워진다.
+- 람다로 정렬했다면, 같은 값끼리는 결국 붙어 있으므로 그대로 `unique`를 써도 된다.
+
 ---
 
 ## 6. string 다루기
